@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e1b">
+<title>YouThumbGrab - YouTube Thumbnail Downloader</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #090e1b;
+  color: #fff;
+  line-height: 1.6;
+}
+
+header {
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202a3d;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #38a5ff;
+}
+
+.logo span {
+  color: white;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #38a5ff;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 35px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #38a5ff;
+}
+
+.hero p {
+  color: #a7b3c8;
+  max-width: 600px;
+  margin: auto;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto 70px;
+  padding: 0 20px;
+}
+
+.downloader {
+  background: #121c30;
+  padding: 30px;
+  border: 1px solid #263650;
+  border-radius: 16px;
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #34445e;
+  border-radius: 9px;
+  background: #0b1425;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  min-width: 0;
+}
+
+input:focus {
+  border-color: #38a5ff;
+}
+
+button {
+  background: #1689ee;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #0872cf;
+}
+
+#message {
+  margin-top: 15px;
+  color: #ff7777;
+  text-align: center;
+}
+
+.result {
+  display: none;
+  margin-top: 30px;
+}
+
+.preview {
+  background: #0b1425;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #263650;
+}
+
+.preview img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050a13;
+}
+
+.preview h3 {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.quality-title {
+  margin: 25px 0 12px;
+}
+
+.quality-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.quality {
+  background: #0b1425;
+  border: 1px solid #263650;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.quality p {
+  color: #9eacc2;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.quality button {
+  width: 100%;
+  padding: 11px;
+}
+
+.copy-btn {
+  width: 100%;
+  margin-top: 12px;
+  background: #263650;
+}
+
+section.info {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.info h2 {
+  margin-bottom: 15px;
+  color: #38a5ff;
+}
+
+.info p {
+  color: #a7b3c8;
+  margin-bottom: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #263650;
+  color: #8c9bb2;
+  font-size: 13px;
+}
+
+footer a {
+  color: #38a5ff;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .downloader {
+    padding: 18px;
+  }
+
+  .input-box {
+    flex-direction: column;
+  }
+
+  .quality-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">You<span>ThumbGrab</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+  </nav>
+</header>
+
+<main id="home">
+
+<div class="hero">
+  <h1>YouTube Thumbnail <span>Downloader</span></h1>
+  <p>Download YouTube video thumbnails in available image qualities quickly and easily.</p>
+</div>
+
+<div class="container">
+  <div class="downloader">
+
+    <h2>Get Your Thumbnail</h2>
+    <p style="color:#9eacc2;margin-top:5px">
+      Paste your YouTube video URL below.
+    </p>
+
+    <div class="input-box">
+      <input id="videoURL"
+        type="url"
+        placeholder="Paste YouTube video link here...">
+
+      <button onclick="getThumbnail()">Get Thumbnail</button>
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="result" id="result">
+
+      <div class="preview">
+        <img id="thumbnailPreview" alt="YouTube thumbnail preview">
+        <h3>Thumbnail Preview</h3>
+      </div>
+
+      <h3 class="quality-title">Available Thumbnail Qualities</h3>
+
+      <div class="quality-list" id="qualityList"></div>
+
+      <button class="copy-btn" onclick="copyURL()">
+        Copy Thumbnail Image URL
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<section class="info" id="about">
+  <h2>About YouThumbGrab</h2>
+  <p>
+    YouThumbGrab is a simple online tool that helps users
+    preview and download publicly available YouTube video thumbnails.
+  </p>
+</section>
+
+<section class="info" id="how">
+  <h2>How to Download YouTube Thumbnails?</h2>
+  <p>1. Copy your YouTube video URL.</p>
+  <p>2. Paste the URL into the input box.</p>
+  <p>3. Click Get Thumbnail.</p>
+  <p>4. Select an available quality and download the image.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 YouThumbGrab. All rights reserved.</p>
+  <p style="margin-top:12px">
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="contact.html">Contact</a>
+  </p>
+  <p style="margin-top:12px">
+    YouThumbGrab is an independent tool and is not affiliated with YouTube.
+  </p>
+</footer>
+
+<script>
+let currentThumbnail = "";
+
+function extractVideoID(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      return parsed.pathname.split("/").filter(Boolean)[0];
+    }
+
+    if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ) {
+      if (parsed.pathname === "/watch") {
+        return parsed.searchParams.get("v");
+      }
+
+      const match = parsed.pathname.match(
+        /^\/(?:shorts|embed|live)\/([^/?]+)/
+      );
+
+      return match ? match[1] : null;
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function getThumbnail() {
+  const url = document.getElementById("videoURL").value.trim();
+  const message = document.getElementById("message");
+  const result = document.getElementById("result");
+  const list = document.getElementById("qualityList");
+
+  message.textContent = "";
+  result.style.display = "none";
+  list.innerHTML = "";
+
+  const id = extractVideoID(url);
+
+  if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+    message.textContent = "Please enter a valid YouTube video URL.";
+    return;
+  }
+
+  currentThumbnail =
+    `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+
+  const preview = document.getElementById("thumbnailPreview");
+
+  preview.onerror = function() {
+    this.onerror = null;
+    this.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+  };
+
+  preview.src = currentThumbnail;
+
+  const qualities = [
+    { name: "Maximum Resolution", size: "1280 × 720", file: "maxresdefault.jpg" },
+    { name: "Standard HD", size: "640 × 480", file: "sddefault.jpg" },
+    { name: "High Quality", size: "480 × 360", file: "hqdefault.jpg" },
+    { name: "Medium Quality", size: "320 × 180", file: "mqdefault.jpg" },
+    { name: "Default Quality", size: "120 × 90", file: "default.jpg" }
+  ];
+
+  qualities.forEach(q => {
+    const imageURL =
+      `https://img.youtube.com/vi/${id}/${q.file}`;
+
+    const card = document.createElement("div");
+    card.className = "quality";
+
+    const title = document.createElement("h3");
+    title.textContent = q.name;
+
+    const size = document.createElement("p");
+    size.textContent = q.size;
+
+    const button = document.createElement("button");
+    button.textContent = "Download";
+    button.onclick = () => downloadImage(imageURL, id, q.file);
+
+    card.append(title, size, button);
+    list.appendChild(card);
+  });
+
+  result.style.display = "block";
+}
+
+async function downloadImage(url, id, filename) {
+  const message = document.getElementById("message");
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Image unavailable");
+    }
+
+    const blob = await response.blob();
+
+    if (!blob.type.startsWith("image/")) {
+      throw new Error("Invalid image");
+    }
+
+    const objectURL = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = objectURL;
+    link.download = `YouThumbGrab-${id}-${filename}`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(objectURL), 1000);
+
+    message.textContent = "Download started!";
+    message.style.color = "#4ade80";
+
+  } catch (error) {
+    window.open(url, "_blank", "noopener");
+    message.textContent =
+      "Direct download unavailable. Image opened in a new tab; use Save Image.";
+    message.style.color = "#fbbf24";
+  }
+}
+
+async function copyURL() {
+  if (!currentThumbnail) return;
+
+  try {
+    await navigator.clipboard.writeText(currentThumbnail);
+    document.getElementById("message").textContent =
+      "Thumbnail URL copied!";
+    document.getElementById("message").style.color = "#4ade80";
+  } catch {
+    document.getElementById("message").textContent =
+      "Please copy the image URL from the preview manually.";
+  }
+}
+</script>
+
+</body>
+</html>
